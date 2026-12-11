@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>冲绳 1月2日至6日 行程地图</title>
+<meta name="claude:search" content="冲绳那霸五天行程网页，点击每天查看时间表，并在示意地图上标出当天的地点。包含首里城正殿、座间味岛赏鲸、国际通、牧志公设市场，不去冲绳北部也不租车。类似旅行行程表或旅游地图。">
+<style>
+:root{--bg:#eaf2f1;--card:#fbfdfc;--ink:#14263d;--sub:#4f6478;--line:#c5d7d6;--accent:#b3261e;--sea:#cfe3e8;--land:#f6f3ea;--rail:#1f5f8b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b27;--card:#14263a;--ink:#e6eef3;--sub:#9db1c1;--line:#27405a;--accent:#ff7a6b;--sea:#12324a;--land:#1b3047;--rail:#6db3e0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b27;--card:#14263a;--ink:#e6eef3;--sub:#9db1c1;--line:#27405a;--accent:#ff7a6b;--sea:#12324a;--land:#1b3047;--rail:#6db3e0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font:700 26px/1.3 "Songti SC","Noto Serif SC",serif;margin:8px 0 4px}
+.lead{color:var(--sub);margin:0 0 16px;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 14px;text-align:left;cursor:pointer;font:inherit;line-height:1.3}
+.tab small{display:block;color:var(--sub);font-size:12px}
+.tab[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.tab:focus-visible,.item:focus-visible,.mk:focus-visible{outline:3px solid var(--rail);outline-offset:2px}
+.mapbox{background:var(--sea);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.cap{font-size:12px;color:var(--sub);margin:6px 2px 16px}
+h2{font:700 20px/1.3 "Songti SC","Noto Serif SC",serif;margin:0 0 4px}
+.sum{color:var(--sub);margin:0 0 12px;font-size:14px}
+.list{list-style:none;margin:0;padding:0;position:relative}
+.item{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px;margin-bottom:8px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.item.on{border-color:var(--accent)}
+.num{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.item.on .num{background:var(--accent);color:#fff}
+.num.none{background:transparent;border:1.5px dashed var(--sub);color:var(--sub)}
+.t{font-size:13px;color:var(--sub)}
+.ti{font-weight:700}
+.d{font-size:14px;color:var(--sub);margin-top:2px}
+.note{margin-top:16px;background:var(--card);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;font-size:14px}
+.note b{display:block;margin-bottom:2px}
+.mk{cursor:pointer}
+.mk circle{fill:var(--ink);stroke:var(--bg);stroke-width:3}
+.mk.on circle{fill:var(--accent)}
+.mk text{fill:var(--bg);font:700 13px sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.mk.on text{fill:#fff}
+.lbl{font:12px sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.dim{fill:var(--sub);opacity:.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>冲绳五天行程</h1>
+  <p class="lead">1月2日（周六）到1月6日（周三）｜住那霸东町｜不去北部，不租车</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="mapbox">
+    <svg id="map" viewBox="0 0 620 420" role="img" aria-label="那霸示意地图">
+      <path d="M0 150 C80 110 160 120 215 80 C260 50 300 60 380 50 C470 40 540 20 620 30 L620 420 L0 420 Z" fill="var(--land)"/>
+      <polyline points="50,245 150,190 270,110 330,92 440,100 520,80 570,90" fill="none" stroke="var(--rail)" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round"/>
+      <text class="lbl" x="120" y="232" style="fill:var(--rail)">单轨电车</text>
+      <text class="lbl" x="30" y="60" style="fill:var(--sub)">东海</text>
+      <path id="boat" d="M246 36 C170 30 80 30 30 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5" opacity="0"/>
+      <text id="boatlbl" class="lbl" x="34" y="16" style="fill:var(--accent);opacity:0">往座间味岛（高速船约50分钟）</text>
+      <g id="pts"></g>
+    </svg>
+  </div>
+  <p class="cap">示意图，位置和距离为大致情况，不是精确比例。</p>
+  <h2 id="dt"></h2>
+  <p class="sum" id="ds"></p>
+  <ol class="list" id="list"></ol>
+  <div class="note" id="note"></div>
+</div>
+<script>
+var P={
+ air:{n:"那霸机场",x:50,y:245},
+ hotel:{n:"住宿（东町）",x:270,y:110},
+ nami:{n:"波上宫",x:215,y:60},
+ koku:{n:"国际通",x:315,y:96},
+ maki:{n:"牧志公设市场",x:350,y:78},
+ tsub:{n:"壶屋陶器街",x:385,y:122},
+ tama:{n:"玉陵",x:505,y:72},
+ shuri:{n:"首里城",x:570,y:92},
+ shiki:{n:"识名园",x:525,y:172},
+ sena:{n:"濑长岛",x:60,y:320},
+ tomari:{n:"泊港",x:246,y:38},
+ onoyama:{n:"奥武山公园",x:200,y:185},
+ parco:{n:"冲绳 PARCO CITY",x:150,y:30}
+};
+var D=[
+{tab:"1/2",wk:"周六",title:"1月2日 抵达和那霸市区",sum:"中午落地，傍晚逛国际通，行程放轻松。",
+ items:[
+ {t:"12:25",ti:"抵达那霸机场",d:"取行李后坐单轨电车到旭桥站，约15分钟。",p:"air"},
+ {t:"14:00",ti:"入住东町住宿",d:"Higashimachi 11-17，放下行李休息一下。",p:"hotel"},
+ {t:"15:00",ti:"波上宫",d:"新年参拜的人多，建议早点去，并确认关门时间。",p:"nami"},
+ {t:"17:30",ti:"国际通 晚餐",d:"逛街，吃冲绳料理。1月2日部分店铺可能休息。",p:"koku"}],
+ note:["提醒","新年假期期间，不少店缩短营业或休息，出发前确认想去的店。"]},
+{tab:"1/3",wk:"周日",title:"1月3日 首里城正殿",sum:"正殿门票已订：11:30以后的时段。",
+ items:[
+ {t:"9:00",ti:"在酒店附近吃早餐",d:"吃得扎实一点，中午才吃饭。",p:"hotel"},
+ {t:"10:00",ti:"坐单轨电车去首里站",d:"从旭桥站出发约17分钟，出站后步行约15分钟。",p:null},
+ {t:"11:00",ti:"首里城免费区和城墙",d:"先逛守礼门和城墙，11:15左右到正殿入口排队。",p:"shuri"},
+ {t:"11:30",ti:"进入正殿",d:"内部约30到40分钟，再逛北殿和南殿。",p:"shuri"},
+ {t:"13:15",ti:"首里荞麦面 午餐",d:"在首里一带找一家就好。",p:null},
+ {t:"14:30",ti:"玉陵",d:"琉球王陵，世界遗产。出发前确认关门时间。",p:"tama"},
+ {t:"15:30",ti:"壶屋陶器街",d:"逛陶器店和咖啡馆，之后回国际通吃晚餐。",p:"tsub"}],
+ note:["提醒","门票是网上预约的电子票，入场时出示。"]},
+{tab:"1/4",wk:"周一",title:"1月4日 奥武山公园和濑长岛",sum:"不坐船，花钱最少，傍晚去海边看日落。",
+ items:[
+ {t:"9:30",ti:"奥武山公园和冲宫",d:"免费，离住处不远，单轨电车一站左右，也可以步行。",p:"onoyama"},
+ {t:"12:00",ti:"午餐",d:"在国际通附近吃定食或冲绳荞麦面，价格比观光餐厅便宜。",p:"koku"},
+ {t:"14:30",ti:"去濑长岛",d:"打车约20分钟，或者坐公交，出发前用地图查线路和末班车。",p:null},
+ {t:"16:00",ti:"濑长岛 日落",d:"海边的商业区，可以喝咖啡，等日落，离机场很近，能看到飞机起降。",p:"sena"},
+ {t:"18:30",ti:"回市区晚餐",d:"回国际通附近吃饭，坐公交或打车回来。",p:"koku"}],
+ note:["省钱","这天不用买船票和团费，是全程最便宜的一天。日落时间在冬季比较早，下午就要出发。"]},
+{tab:"1/5",wk:"周二",title:"1月5日 识名园和 PARCO CITY",sum:"上午逛庭园，下午去现代商场，逛吉伊卡哇周边。",
+ items:[
+ {t:"10:00",ti:"识名园",d:"琉球王家的庭园，世界遗产，门票约几百日元。坐公交或打车，出发前查路线。",p:"shiki"},
+ {t:"11:30",ti:"去冲绳 PARCO CITY",d:"坐公交约30到40分钟，出发前用地图查线路和末班车。",p:null},
+ {t:"12:30",ti:"冲绳 PARCO CITY",d:"在商场里吃午餐，逛吉伊卡哇的周边店和其他商店。",p:"parco"},
+ {t:"17:30",ti:"回国际通 晚餐",d:"傍晚坐公交回来，吃完饭把行李整理好，明天下午的飞机。",p:"koku"}],
+ note:["备用","如果1/4下雨，濑长岛可以换到这天，PARCO CITY 在室内，下雨也能去。"]},
+{tab:"1/6",wk:"周三",title:"1月6日 返程",sum:"16:50的航班，14:00前到机场，上午可以从容逛市场。",
+ items:[
+ {t:"9:00",ti:"退房，行李寄存",d:"如果酒店可以寄存行李，先寄存。",p:"hotel"},
+ {t:"9:30",ti:"牧志公设市场",d:"买伴手礼，逛到11:30左右。",p:"maki"},
+ {t:"12:00",ti:"午餐",d:"在市场或国际通一带吃最后一顿。",p:"koku"},
+ {t:"13:00",ti:"取行李，去机场",d:"从旭桥站坐单轨电车约15分钟。",p:"hotel"},
+ {t:"14:00",ti:"到达机场",d:"办理手续，16:50起飞。",p:"air"}],
+ note:["提醒","离开前再确认一遍护照和登机信息。"]}
+];
+var cur=0,sel=-1,NS="http://www.w3.org/2000/svg";
+function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t)e.textContent=t;return e}
+function drawTabs(){var b=document.getElementById("tabs");b.innerHTML="";D.forEach(function(d,i){var x=document.createElement("button");x.className="tab";x.setAttribute("role","tab");x.setAttribute("aria-selected",i===cur);x.innerHTML=d.tab+"<small>"+d.wk+"</small>";x.onclick=function(){cur=i;sel=-1;render()};b.appendChild(x)})}
+function render(){
+ drawTabs();var d=D[cur];
+ document.getElementById("dt").textContent=d.title;
+ document.getElementById("ds").textContent=d.sum;
+ var L=document.getElementById("list");L.innerHTML="";
+ var g=document.getElementById("pts");g.innerHTML="";
+ var seen={},n=0,order=[];
+ Object.keys(P).forEach(function(k){var p=P[k];g.appendChild(el("circle",{cx:p.x,cy:p.y,r:4,class:"dim"}))});
+ d.items.forEach(function(it,i){
+  var li=document.createElement("li");li.className="item";li.tabIndex=0;li.dataset.i=i;
+  var num=document.createElement("div");num.className="num";
+  if(it.p){if(!(it.p in seen)){n++;seen[it.p]=n}num.textContent=seen[it.p];it.num=seen[it.p]}else{num.textContent="·";num.className="num none";it.num=0}
+  var box=document.createElement("div");
+  box.innerHTML='<div class="t">'+it.t+'</div><div class="ti">'+it.ti+'</div><div class="d">'+it.d+'</div>';
+  li.appendChild(num);li.appendChild(box);
+  li.onclick=function(){pick(i)};li.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(i)}};
+  L.appendChild(li);
+ });
+ Object.keys(seen).forEach(function(k){
+  var p=P[k],m=el("g",{class:"mk",tabindex:0,"data-p":k,role:"button","aria-label":p.n});
+  m.appendChild(el("circle",{cx:p.x,cy:p.y,r:13}));m.appendChild(el("text",{x:p.x,y:p.y},seen[k]));
+  var lx=p.x>480?p.x-18:p.x+18;m.appendChild(el("text",{x:lx,y:p.y-18,class:"lbl",style:"text-anchor:"+(p.x>480?"end":"start")+";fill:var(--ink);font:12px sans-serif;dominant-baseline:auto"},p.n));
+  m.onclick=function(){var j=d.items.findIndex(function(it){return it.p===k});pick(j)};
+  m.onkeydown=function(e){if(e.key==="Enter"){m.onclick()}};
+  g.appendChild(m);
+ });
+ var boat=document.getElementById("boat"),bl=document.getElementById("boatlbl");
+ var z=false;boat.style.opacity=z?1:0;bl.style.opacity=z?1:0;
+ var nt=document.getElementById("note");nt.innerHTML="<b>"+d.note[0]+"</b>"+d.note[1];
+ pick(-1);
+}
+function pick(i){
+ sel=i;var d=D[cur];
+ document.querySelectorAll(".item").forEach(function(e,j){e.classList.toggle("on",j===i)});
+ var key=i>=0?d.items[i].p:null;
+ document.querySelectorAll(".mk").forEach(function(m){m.classList.toggle("on",m.dataset.p===key)});
+}
+render();
+</script>
+</body>
+</html>
